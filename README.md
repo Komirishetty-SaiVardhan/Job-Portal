@@ -120,7 +120,7 @@ npm run dev
 
 **Komirishetty Sai Vardhan**
 
-GitHub: **https://github.com/SaiVardhan-os**
+GitHub: **https://github.com/Komirishetty-SaiVardhan
 
 ---
 
