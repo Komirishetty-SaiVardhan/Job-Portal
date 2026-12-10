@@ -151,3 +151,11 @@ Run the application locally (`http://localhost:5173/`) and add captures under `d
 
 - **Backend (Render / Railway / Fly.io):** Set `STORAGE_DRIVER=s3` with S3/R2 credentials so uploaded resumes and logos persist across deployments, and set `CORS_ORIGIN` and `FRONTEND_URL` to your deployed frontend URL.
 - **Frontend (Vercel / Netlify):** Set `VITE_API_URL` to your deployed backend URL. `frontend/vercel.json` is configured for React Router SPA rewrites.
+
+---
+
+## Author
+
+**Komirishetty Sai Vardhan**
+
+GitHub: https://github.com/Komirishetty-SaiVardhan
