@@ -1,0 +1,16 @@
+{
+  "name": "job-portal-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack MERN Job Portal with internal hiring workflows and Adzuna integration",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "start:backend": "npm start --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "lint:frontend": "npm run lint --prefix frontend",
+    "test:backend": "npm test --prefix backend",
+    "test:frontend": "npm test --prefix frontend",
+    "test": "npm test --prefix backend && npm test --prefix frontend"
+  }
+}
