@@ -45,7 +45,7 @@ A production-ready **MERN Stack** Job Portal featuring role-based workspaces (**
 ## Project Structure
 
 ```text
-Job-Portal UI/
+Job-Portal/
 ├── .github/workflows/ci.yml
 ├── backend/
 │   ├── config/db.js
