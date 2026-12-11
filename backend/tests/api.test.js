@@ -320,6 +320,20 @@ describe("Job Portal API — Auth, RBAC, Jobs, Resumes & Applications", () => {
       // Object-shaped query parameter injection must not crash the server
       const objQuery = await request(app).get("/api/jobs?source=internal&q[$ne]=1");
       expect(objQuery.status).toBe(200);
+
+      // CORS allows deployed Render origin by default and rejects unknown origins with 403
+      const allowedCors = await request(app)
+        .get("/api/health")
+        .set("Origin", "https://talent-bridge-frontend-qeat.onrender.com");
+      expect(allowedCors.status).toBe(200);
+      expect(allowedCors.headers["access-control-allow-origin"]).toBe(
+        "https://talent-bridge-frontend-qeat.onrender.com"
+      );
+
+      const blockedCors = await request(app)
+        .get("/api/health")
+        .set("Origin", "https://evil-site.example.com");
+      expect(blockedCors.status).toBe(403);
     });
 
     it("preserves Adzuna external integration and marks source=external", async () => {

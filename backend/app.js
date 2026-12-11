@@ -33,20 +33,35 @@ app.use(
   })
 );
 
-const allowedOrigins = (
-  process.env.CORS_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173"
-)
+const normalizeOrigin = (url = "") => url.trim().replace(/\/+$/, "");
+
+const defaultOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://talent-bridge-frontend-qeat.onrender.com",
+];
+
+const envOrigins = (process.env.CORS_ORIGIN || "")
   .split(",")
-  .map((o) => o.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...(envOrigins.length ? envOrigins : defaultOrigins),
+    ...(process.env.FRONTEND_URL ? [normalizeOrigin(process.env.FRONTEND_URL)] : []),
+  ])
+);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         return callback(null, true);
       }
-      return callback(new Error("Not allowed by CORS"));
+      const err = new Error("Not allowed by CORS");
+      err.statusCode = 403;
+      return callback(err);
     },
     credentials: true,
   })
